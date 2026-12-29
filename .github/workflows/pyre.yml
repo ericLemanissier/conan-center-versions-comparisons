@@ -33,7 +33,7 @@ jobs:
       security-events: write
     runs-on: ubuntu-slim
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           submodules: true
       
@@ -50,7 +50,7 @@ jobs:
 
       - name: Saving results in SARIF
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: SARIF Results
           path: sarif.json

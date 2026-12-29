@@ -33,10 +33,10 @@ jobs:
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Checkout CCI
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           repository: ericLemanissier/cocorepo
           path: cocorepo
@@ -85,7 +85,7 @@ jobs:
           echo "This can also be viewed on https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" | tee -a body
           gh issue edit ${{ vars.ISSUE_ID }} --repo ericLemanissier/cocorepo --body-file body
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: my-artifact
           path: pages
@@ -95,18 +95,18 @@ jobs:
     needs: [status]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: my-artifact
 
       - name: Setup Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v6.0.0
       - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
+        uses: actions/jekyll-build-pages@v1.0.13
         with:
           destination: ./_site
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v5.0.1
 
   # Deployment job
   deploy:
@@ -126,4 +126,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v5.0.1
